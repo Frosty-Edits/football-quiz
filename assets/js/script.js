@@ -16,7 +16,7 @@ let score = 0;
 let countdown;
 const timeLimit = 10;
 
-startButton.addEventListener('click', startGame);
+startButton.addEventListener('click', showDifficultySelection);
 
 function showDifficultySelection() {
     homeArea.classList.add('hidden');
@@ -87,9 +87,22 @@ nextButton.addEventListener('click', () => {
     }
 });
 
-function startGame() {
-    homeArea.classList.add('hidden');
-    questionContainer.classList.remove('hidden');
+const easyButton = document.getElementById('easy-btn');
+const mediumButton = document.getElementById('med-btn');
+const hardButton = document.getElementById('hard-btn');
+
+function startGame(difficulty) {
+    selectedQuestions = questions[difficulty];
+    currentQuestionIndex = 0;
+    score = 0;
+    rightCounter.textContent = '0';
+    wrongCounter.textContent = '0';
+    difficultyContainer.style.display = 'none';
     questionContainer.style.display = 'block';
+    nextButton.textContent = 'Next Question';
     showQuestion();
 }
+
+easyButton.addEventListener('click', () => startGame('easy'));
+mediumButton.addEventListener('click', () => startGame('medium'));
+hardButton.addEventListener('click', () => startGame('hard'));
