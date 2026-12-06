@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Quiz</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header><h1>The Football Quiz</h1></header>
+
+    <main class="quiz-card">
+        <section id="welcome">
+            <h2>How well do you know football?</h2>
+            <p>Answer the questions and see how you do.</p>
+            <button id="start-btn">Start quiz</button>
+        </section>
+
+        <section id="game" class="hidden">
+            <h2 id="question">Question goes here</h2>
+            <div id="answers"></div>
+            <button id="next-btn" class="hidden">Next question</button>
+        </section>
+
+        <p id="result" aria-live="polite"></p>
+    </main>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
