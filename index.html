@@ -1,30 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Football Quiz</title>
+
+    <!--meta description and keywords-->
+    <meta name="description" content="fun quiz game to test your knowledge on football">
+
+
+    <!--favicon link-->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+
+    <!--css link-->
     <link rel="stylesheet" href="assets/css/style.css">
+
+    <title>Football Quiz</title>
 </head>
+
 <body>
-    <header><h1>The Football Quiz</h1></header>
 
-    <main class="quiz-card">
-        <section id="welcome">
-            <h2>How well do you know football?</h2>
-            <p>Answer the questions and see how you do.</p>
-            <button id="start-btn">Start quiz</button>
-        </section>
+    <!--header-->
+    <header>
+        <h1 id="main-heading">The Football Quiz</h1>
+    </header>
 
-        <section id="game" class="hidden">
-            <h2 id="question">Question goes here</h2>
-            <div id="answers"></div>
-            <button id="next-btn" class="hidden">Next question</button>
-        </section>
+    <!--homepage area-->
+    <section class="quiz-container" id="quiz-container">
+        <div class="home-area">
+            <h2>How well do you know your football?</h2>
+            <p><strong>Lets find out!</strong></p>
+            <ul>
+                <li>Click the 'Start Quiz' button to start the quiz</li>
+                <li>Chosse a difficulty level you want to try</li>
+                <li>You will be faced with 10 questions about football</li>
+                <li>The correct answer will display Green and incorrect Red</li>
+                <li>At the end you will be shown your final score and the option to play again</li>
+            </ul>
+            <button aria-label="Start Quiz button" id="start-btn" class="start-btn btn">Start Quiz!</button>
+        </div>
+    </section>
 
-        <p id="result" aria-live="polite"></p>
-    </main>
 
+    <section>
+        <div class="hidden" id="question-container">
+            <div class="quiz">
+                <h3 id="question">The Question will display here</h3>
+                <div id="ans-btn">
+                    <button aria-label="Answer button 1" class="btn">Answer 1</button>
+                    <button aria-label="Answer button 2" class="btn">Answer 2</button>
+                    <button aria-label="Answer button 3" class="btn">Answer 3</button>
+                    <button aria-label="Answer button 4" class="btn">Answer 4</button>
+                </div>
+                <p id="timer">Time Left: 10</p>
+                <button aria-label="Next question button" id="nxt-btn">Next Question</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--font awesome script-->
+    <script src="https://kit.fontawesome.com/39b2c812fe.js" crossorigin="anonymous"></script>
+
+    <script src="assets/js/questions.js"></script>
     <script src="assets/js/script.js"></script>
 </body>
+
 </html>
