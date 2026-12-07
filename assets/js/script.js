@@ -66,7 +66,7 @@ function selectAnswer(event) {
 function showScore() {
     answerButtons.innerHTML = '';
     questionElement.textContent = `You scored ${score} goals from ${selectedQuestions.length} shots!`;
-    nextButton.textContent = 'Play again';
+    nextButton.textContent = 'Fancy another shot?';
     nextButton.style.display = 'block';
 }
 
