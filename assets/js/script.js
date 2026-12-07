@@ -32,6 +32,7 @@ function showQuestion() {
     const current = selectedQuestions[currentQuestionIndex];
     answerButtons.innerHTML = '';
     nextButton.style.display = 'none';
+    timerElement.style.display = 'block';
     questionElement.textContent = `${currentQuestionIndex + 1}. ${current.question}`;
 
     current.answers.forEach(answer => {
@@ -42,9 +43,11 @@ function showQuestion() {
         button.addEventListener('click', selectAnswer);
         answerButtons.appendChild(button);
     });
+    startTimer();
 }
 
 function selectAnswer(event) {
+    stopTimer();
     const selected = event.currentTarget;
     const correct = selected.dataset.correct === 'true';
     if (correct) {
@@ -106,3 +109,20 @@ function startGame(difficulty) {
 easyButton.addEventListener('click', () => startGame('easy'));
 mediumButton.addEventListener('click', () => startGame('medium'));
 hardButton.addEventListener('click', () => startGame('hard'));
+
+function startTimer() {
+    let remaining = timeLimit;
+    timerElement.textContent = `Time Left: ${remaining}`;
+    countdown = setInterval(() => {
+        remaining--;
+        timerElement.textContent = `Time Left: ${remaining}`;
+        if (remaining <= 0) {
+            stopTimer();
+            markQuestionIncorrect();
+        }
+    }, 1000);
+}
+
+function stopTimer() {
+    clearInterval(countdown);
+}
