@@ -126,3 +126,16 @@ function startTimer() {
 function stopTimer() {
     clearInterval(countdown);
 }
+
+function markQuestionIncorrect() {
+    Array.from(answerButtons.children).forEach(button => {
+        if (button.dataset.correct === 'true') {
+            button.classList.add('correct');
+        } else {
+            button.classList.add('incorrect');
+        }
+        button.disabled = true;
+    });
+    wrongCounter.textContent = Number(wrongCounter.textContent) + 1;
+    nextButton.style.display = 'block';
+}
