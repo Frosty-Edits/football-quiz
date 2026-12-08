@@ -29,6 +29,7 @@ function showDifficultySelection() {
 }
 
 function showQuestion() {
+    updateProgressBar();
     const current = selectedQuestions[currentQuestionIndex];
     answerButtons.innerHTML = '';
     nextButton.style.display = 'none';
@@ -138,4 +139,11 @@ function markQuestionIncorrect() {
     });
     wrongCounter.textContent = Number(wrongCounter.textContent) + 1;
     nextButton.style.display = 'block';
+}
+
+function updateProgressBar() {
+    const total = selectedQuestions.length;
+    const percentage = ((currentQuestionIndex + 1) / total) * 100;
+    document.getElementById('progress-bar').style.width = `${percentage}%`;
+    document.getElementById('progress-text').textContent = `${percentage.toFixed(0)}%`;
 }
