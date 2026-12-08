@@ -19,6 +19,8 @@ const timeLimit = 10;
 startButton.addEventListener('click', showDifficultySelection);
 
 function showDifficultySelection() {
+    stopTimer();
+    timerElement.style.display = 'block';
     homeArea.classList.add('hidden');
     difficultyContainer.style.display = 'block';
     questionContainer.style.display = 'none';
@@ -68,6 +70,8 @@ function selectAnswer(event) {
 }
 
 function showScore() {
+    stopTimer();
+    timerElement.style.display = 'none';
     answerButtons.innerHTML = '';
     questionElement.textContent = `You scored ${score} goals from ${selectedQuestions.length} shots!`;
     nextButton.textContent = 'Fancy another shot?';
