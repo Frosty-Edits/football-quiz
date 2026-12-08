@@ -615,3 +615,10 @@ div ul {
     }
 
 }
+/* Keep keyboard navigation visible instead of relying on hover alone. */
+button:focus-visible,
+.btn:focus-visible,
+a:focus-visible {
+    outline: 3px solid #f0a500;
+    outline-offset: 3px;
+}
