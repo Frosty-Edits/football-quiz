@@ -615,25 +615,3 @@ div ul {
     }
 
 }
-/* Keep keyboard navigation visible instead of relying on hover alone. */
-button:focus-visible,
-.btn:focus-visible,
-a:focus-visible {
-    outline: 3px solid #f0a500;
-    outline-offset: 3px;
-}
-
-/* A little more breathing room on narrow screens. */
-@media screen and (max-width: 600px) {
-    body { padding: 12px; }
-    header { margin-top: 18px; max-width: 100%; }
-    .home-area, .quiz, .difficulty-area { width: calc(100% - 12px); padding: 18px; }
-    #nxt-btn { width: 100%; }
-}
-
-/* Avoid answer labels feeling cramped when they wrap onto two lines. */
-#ans-btn .btn { white-space: normal; line-height: 1.4; }
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
-}
