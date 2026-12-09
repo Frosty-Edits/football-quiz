@@ -100,7 +100,14 @@ const mediumButton = document.getElementById('med-btn');
 const hardButton = document.getElementById('hard-btn');
 
 function startGame(difficulty) {
-    selectedQuestions = questions[difficulty];
+    selectedQuestions = questions[difficulty] || [];
+    if (!selectedQuestions.length) {
+        questionElement.textContent = 'There are no questions for this level yet.';
+        questionContainer.style.display = 'block';
+        difficultyContainer.style.display = 'none';
+        nextButton.style.display = 'none';
+        return;
+    }
     currentQuestionIndex = 0;
     score = 0;
     rightCounter.textContent = '0';
