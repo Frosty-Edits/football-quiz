@@ -633,3 +633,7 @@ a:focus-visible {
 
 /* Avoid answer labels feeling cramped when they wrap onto two lines. */
 #ans-btn .btn { white-space: normal; line-height: 1.4; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}

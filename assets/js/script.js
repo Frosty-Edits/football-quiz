@@ -33,6 +33,10 @@ function showDifficultySelection() {
 function showQuestion() {
     updateProgressBar();
     const current = selectedQuestions[currentQuestionIndex];
+    if (!current || !Array.isArray(current.answers)) {
+        showScore();
+        return;
+    }
     answerButtons.innerHTML = '';
     nextButton.style.display = 'none';
     timerElement.style.display = 'block';
