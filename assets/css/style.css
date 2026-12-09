@@ -622,3 +622,11 @@ a:focus-visible {
     outline: 3px solid #f0a500;
     outline-offset: 3px;
 }
+
+/* A little more breathing room on narrow screens. */
+@media screen and (max-width: 600px) {
+    body { padding: 12px; }
+    header { margin-top: 18px; max-width: 100%; }
+    .home-area, .quiz, .difficulty-area { width: calc(100% - 12px); padding: 18px; }
+    #nxt-btn { width: 100%; }
+}
