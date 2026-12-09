@@ -630,3 +630,6 @@ a:focus-visible {
     .home-area, .quiz, .difficulty-area { width: calc(100% - 12px); padding: 18px; }
     #nxt-btn { width: 100%; }
 }
+
+/* Avoid answer labels feeling cramped when they wrap onto two lines. */
+#ans-btn .btn { white-space: normal; line-height: 1.4; }
